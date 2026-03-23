@@ -25,6 +25,7 @@ from yugabyte_db_thirdparty.build_definition_helpers import *  # noqa
 IWYU_VERSION_FOR_CLANG_MAJOR = {
     19: '0.23',
     21: '0.25',
+    23: '0.27',
 }
 
 
@@ -48,7 +49,9 @@ class IncludeWhatYouUseDependency(Dependency):
         # llvm::sys::getDefaultTargetTriple(); needed because we link LLVM's per-component shared
         # dylibs, which don't pull transitive component deps. See the patch for details. The block
         # it patches is identical across the IWYU releases we build, so one patch covers all.
-        self.patches = ['iwyu-add-targetparser-link-component.patch']
+        self.patches = [
+          'iwyu-add-targetparser-link-component.patch',
+        ]
 
     def dependency_version(self, builder: BuilderInterface) -> str:
         compiler_choice = builder.compiler_choice
@@ -61,6 +64,8 @@ class IncludeWhatYouUseDependency(Dependency):
             raise RuntimeError(
                 'No include-what-you-use version configured for Clang major version %s; add one to '
                 'IWYU_VERSION_FOR_CLANG_MAJOR in build_definitions/iwyu.py' % major)
+        if major >= 23:
+            self.patches.append('iwyu-clangOptions.patch')
         return version
 
     def build(self, builder: BuilderInterface) -> None:

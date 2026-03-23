@@ -59,6 +59,9 @@ class TCMallocDependency(Dependency):
         if (builder.compiler_choice.is_clang() and
                 builder.compiler_choice.is_llvm_major_version_at_least(18)):
             cxx_flags.append('-Wno-error=thread-safety-reference-return')
+        if (builder.compiler_choice.is_clang() and
+                builder.compiler_choice.is_llvm_major_version_at_least(23)):
+            cxx_flags.append('-Wno-error=attribute-alias')
         return cxx_flags
 
     def build(self, builder: BuilderInterface) -> None:

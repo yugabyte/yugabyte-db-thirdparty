@@ -36,6 +36,12 @@ class NumKongDependency(Dependency):
             url_pattern='https://github.com/ashvardanian/NumKong/archive/refs/tags/v{0}.tar.gz',
             build_group=BuildGroup.POTENTIALLY_INSTRUMENTED)
         self.copy_sources = True
+        self.patch_version = 1
+        self.patch_strip = 0
+        # Remove unused functions that cause errors on aarch64 builds:
+        #   include/numkong/spatial/sve.h:68:21: error: builtin can only be called from a
+        #   non-streaming function
+        self.patches = ['numkong-remove-sve-rsqrt-helpers.patch']
 
     def build(self, builder: BuilderInterface) -> None:
         extra_cmake_args = [
