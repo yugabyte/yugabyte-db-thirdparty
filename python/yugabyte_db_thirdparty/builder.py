@@ -842,6 +842,13 @@ class Builder(BuilderInterface):
         # Need to remove the space after isystem so replacing the space separators with colons
         # works properly.
         bazel_cxxopts = os.environ["CXXFLAGS"].replace("isystem ", "isystem").replace(" ", ":")
+        if is_macos():
+            # Make Bazel treat everything under sysroot as a system file to avoid the following
+            # error:
+            # this rule is missing dependency declarations ...
+            #   '/Library/Developer/CommandLineTools/SDKs/MacOSX15.sdk/SDKSettings.json'.
+            # We can remove this once we upgrade Bazel to a newer version.
+            bazel_cxxopts += f":-idirafter:{get_macos_sysroot()}"
         # Add stdlib=libc++ to avoid linking with libstdc++.
         bazel_linkopts = os.environ["LDFLAGS"].replace(" ", ":")
 
@@ -1122,7 +1129,7 @@ class Builder(BuilderInterface):
             # TODO(asrivastava): We might not need libc++ in cxxflags but removing it causes certain
             # builds to fail.
             self.cxx_flags += ['-stdlib=libc++', '-nostdinc++']
-            self.preprocessor_flags.extend(['-isystem', libcxx_installed_include])
+            self.cxx_flags.extend(['-isystem', libcxx_installed_include])
             self.prepend_lib_dir_and_rpath(libcxx_installed_lib)
 
         if is_libcxx:

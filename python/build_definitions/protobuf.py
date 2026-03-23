@@ -51,5 +51,12 @@ class ProtobufDependency(Dependency):
             run_autogen=True
         )
 
+    def get_additional_cxx_flags(self, builder: 'BuilderInterface') -> List[str]:
+        extra_cxx_flags = []
+        if (builder.compiler_choice.is_clang() and
+                builder.compiler_choice.is_llvm_major_version_at_least(23)):
+            extra_cxx_flags.append('-Wno-error=unused-private-field')
+        return extra_cxx_flags
+
     def use_cppflags_env_var(self) -> bool:
         return True
