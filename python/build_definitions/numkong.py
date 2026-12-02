@@ -24,7 +24,7 @@ from yugabyte_db_thirdparty.build_definition_helpers import *  # noqa
 # Not diamond: its probe and kernels in 7.8.7 build with no compiler (fixed in NumKong 8.0).
 REQUIRED_X86_64_TARGETS = ['haswell', 'skylake', 'icelake', 'genoa', 'sapphire']
 REQUIRED_AARCH64_TARGETS = ['neon', 'neonhalf', 'neonsdot', 'neonbfdot']
-# Apple CPUs have no SVE.
+# Apple CPUs have no SVE. macOS calls the architecture arm64, Linux aarch64.
 REQUIRED_LINUX_AARCH64_TARGETS = ['sve', 'svehalf', 'svebfdot', 'svesdot', 'sve2']
 
 
@@ -52,7 +52,9 @@ class NumKongDependency(Dependency):
             '-DCCACHE_PROGRAM=OFF',
         ]
         builder.build_with_cmake(self, extra_cmake_args=extra_cmake_args)
-        self.check_compiled_targets()
+        # No cache when --skip-build-invocations skipped CMake.
+        if os.path.exists('CMakeCache.txt'):
+            self.check_compiled_targets()
 
         # Installed for Clang C modules, which we don't use. It would be the only module map at the
         # top of the shared include directory.
@@ -72,9 +74,9 @@ class NumKongDependency(Dependency):
         if is_building_for_x86_64():
             required = REQUIRED_X86_64_TARGETS
         elif is_building_for_aarch64():
+            required = REQUIRED_AARCH64_TARGETS + REQUIRED_LINUX_AARCH64_TARGETS
+        elif is_macos_arm64_build():
             required = REQUIRED_AARCH64_TARGETS
-            if is_linux():
-                required = required + REQUIRED_LINUX_AARCH64_TARGETS
         missing = [target for target in required if target not in compiled]
         if missing:
             fatal("NumKong kernel families not compiled: %s", ' '.join(missing))
