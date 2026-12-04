@@ -489,6 +489,10 @@ Source: http://savannah.nongnu.org/projects/libunwind/
 thirdparty/clockbound: Apache 2.0 LICENSE (https://github.com/aws/clock-bound/blob/main/clock-bound-ffi/LICENSE)
 Source: https://github.com/aws/clock-bound/blob/main/clock-bound-ffi/
 
+--------------------------------------------------------------------------------
+thirdparty/numkong-*/: Apache 2.0
+Source: https://github.com/ashvardanian/NumKong
+
 ================================================================================
 BUILD-ONLY DEPENDENCIES
 ================================================================================
