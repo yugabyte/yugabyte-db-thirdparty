@@ -105,7 +105,7 @@ class BoostDependency(Dependency):
         # -q means stop at first error
         build_cmd = ['./b2', 'install', f'cxxstd={constants.CXX_STANDARD}',
                      'toolset=%s' % boost_toolset, '-q']
-        if is_macos_arm64_build():
+        if is_macos():
             build_cmd.append('instruction-set=arm64')
         builder.log_output(log_prefix, build_cmd)
 
