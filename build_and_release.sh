@@ -59,13 +59,7 @@ ensure_correct_mac_architecture "$@"
 
 echo "OSTYPE: $OSTYPE"
 if [[ $OSTYPE == darwin* ]]; then
-  # On macOS, add the Homebrew bin directory corresponding to the target architecture to the PATH.
-  if [[ $YB_TARGET_ARCH == "x86_64" ]]; then
-    homebrew_prefix=/usr/local
-  elif [[ $YB_TARGET_ARCH == "arm64" ]]; then
-    homebrew_prefix=/opt/homebrew
-  fi
-  export PATH=${homebrew_prefix}/bin:$PATH
+  export PATH=/opt/homebrew/bin:$PATH
 
   # Check if the Mac is using an Apple Silicon chip
   cpu_brand_string=$( /usr/sbin/sysctl -n machdep.cpu.brand_string  )
@@ -81,7 +75,7 @@ if [[ $OSTYPE == darwin* ]]; then
     log "This appears to be a non-Apple Silicon Mac, not checking for Rosetta 2."
   fi
 
-  brew_path=$homebrew_prefix/bin/brew
+  brew_path=/opt/homebrew/bin/brew
   if [[ -f $brew_path ]]; then
     log "Homebrew found at $brew_path"
   else

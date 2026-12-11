@@ -67,9 +67,7 @@ from yugabyte_db_thirdparty.string_util import indent_lines
 from yugabyte_db_thirdparty.arch import (
     get_arch_switch_cmd_prefix,
     get_target_arch,
-    get_other_macos_arch,
-    add_homebrew_to_path,
-    is_building_for_x86_64,
+    add_homebrew_to_path
 )
 from yugabyte_db_thirdparty import util
 from yugabyte_db_thirdparty.util import (
@@ -404,8 +402,6 @@ class Builder(BuilderInterface):
                 add_path_entry(llvm_tool_dir)
 
     def run(self) -> None:
-        if is_macos() and is_building_for_x86_64():
-            os.environ['MACOSX_DEPLOYMENT_TARGET'] = get_min_supported_macos_version()
         if self.args.clean or self.args.clean_downloads:
             self.fs_layout.clean(self.selected_dependencies, self.args.clean_downloads)
         self.prepare_out_dirs()
@@ -607,8 +603,6 @@ class Builder(BuilderInterface):
         self.log_output(log_prefix, make_cmd_line + prefix_args)
         if install_targets:
             self.log_output(log_prefix, ['make'] + install_targets + prefix_args)
-
-        self.validate_build_output()
 
     def prepare_for_build_tool_invocation(self, dep: Dependency) -> bool:
         """
@@ -818,10 +812,8 @@ class Builder(BuilderInterface):
                         # Include "shared" or "static" in the log prefix.
                         extra_log_prefix_components=[subdir_name],
                         additional_cmake_args=[build_shared_libs_cmake_arg])
-                    self.validate_build_output()
         else:
             do_build_with_cmake()
-            self.validate_build_output()
 
     def build_with_bazel(
             self,
@@ -940,23 +932,6 @@ class Builder(BuilderInterface):
             self.log_output(log_prefix, [
                 'install_name_tool', '-id', '@rpath/' + dest_file, dest_path
             ])
-
-    def validate_build_output(self) -> None:
-        if is_macos():
-            target_arch = get_target_arch()
-            disallowed_suffix = ' ' + get_other_macos_arch(target_arch)
-            log("Verifying achitecture of object files and libraries in %s (should be %s)",
-                os.getcwd(), target_arch)
-            object_files = subprocess.check_output(
-                    ['find', os.getcwd(), '-name', '*.o', '-or', '-name', '*.dylib']
-                ).strip().decode('utf-8').split('\n')
-            for object_file_path in object_files:
-                file_type = subprocess.check_output(['file', object_file_path]).strip().decode(
-                        'utf-8')
-                if file_type.endswith(disallowed_suffix):
-                    raise ValueError(
-                        "Incorrect object file architecture generated for %s (%s expected): %s" % (
-                            object_file_path, target_arch, file_type))
 
     def check_spurious_a_out_file(self) -> None:
         """"
