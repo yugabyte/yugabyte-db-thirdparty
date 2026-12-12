@@ -28,7 +28,7 @@ compute_sha256sum() {
   sha256_sum=$( (
     if [[ $OSTYPE =~ darwin ]]; then
       local portable_arg=""
-      if shasum --help | grep -qE '[-][-]portable'; then
+      if grep -qE '[-][-]portable' < <(shasum --help); then
         portable_arg="--portable"
       fi
       shasum $portable_arg --algorithm 256 "$@"
