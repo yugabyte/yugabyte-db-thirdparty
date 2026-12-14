@@ -76,7 +76,7 @@ def get_arch_switch_cmd_prefix() -> List[str]:
 
 def add_homebrew_to_path() -> None:
     """
-    On macOS, adds the Homebrew bin directory for the correct target architecture to PATH.
+    On macOS, adds the Homebrew bin directory to PATH.
     """
     if is_macos():
         add_path_entry(HOMEBREW_BIN_DIR)
