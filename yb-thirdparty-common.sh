@@ -28,7 +28,7 @@ compute_sha256sum() {
   sha256_sum=$( (
     if [[ $OSTYPE =~ darwin ]]; then
       local portable_arg=""
-      if shasum --help | grep -qE '[-][-]portable'; then
+      if grep -qE '[-][-]portable' < <(shasum --help); then
         portable_arg="--portable"
       fi
       shasum $portable_arg --algorithm 256 "$@"
@@ -73,8 +73,8 @@ ensure_correct_mac_architecture() {
             "$uname_p_output"
     fi
   fi
-  if [[ $YB_TARGET_ARCH != "x86_64" && $YB_TARGET_ARCH != "arm64" ]]; then
-    fatal "Invalid value of YB_TARGET_ARCH on macOS (expected x86_64 or arm64): $YB_TARGET_ARCH"
+  if [[ $YB_TARGET_ARCH != "arm64" ]]; then
+    fatal "Invalid value of YB_TARGET_ARCH on macOS (expected arm64): $YB_TARGET_ARCH"
   fi
   export YB_TARGET_ARCH
   local actual_arch
