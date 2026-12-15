@@ -157,6 +157,14 @@ jobs:
               --toolchain=llvm21
             architecture: x86_64
 
+          - name: almalinux9-x86_64-clang21-full-lto
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux9_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+              --lto=full
+            architecture: x86_64
+
           # ---------------------------------------------------------------------------------------
           # macOS
           # ---------------------------------------------------------------------------------------
