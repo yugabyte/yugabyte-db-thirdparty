@@ -81,6 +81,8 @@ class DuckDBDependency(Dependency):
         self.patches = [
             'duckdb-icu-undef-reserved-category-macros.patch',
             'duckdb-brotli-cve-2026-111497.patch',
+            'duckdb-undefine-era.patch',
+            'duckdb-thrift-TEnumIterator.patch',
         ]
 
     def build(self, builder: BuilderInterface) -> None:

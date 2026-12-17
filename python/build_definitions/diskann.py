@@ -190,6 +190,9 @@ class DiskANNDependency(Dependency):
             extra_cxx_flags.extend([
                 '-Wno-error=maybe-uninitialized',
             ])
+        if (builder.compiler_choice.is_clang() and
+                builder.compiler_choice.is_llvm_major_version_at_least(23)):
+            extra_cxx_flags.append('-Wno-error=pragma-clang-attribute')
         return extra_cxx_flags
 
     def get_compiler_wrapper_ld_flags_to_remove(self, builder: BuilderInterface) -> Set[str]:

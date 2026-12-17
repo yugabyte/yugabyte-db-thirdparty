@@ -37,6 +37,13 @@ class LibKeyUtilsDependency(Dependency):
             glob.glob('*.so.*') +
             [builder.prefix_lib])
 
+    def get_additional_compiler_flags(self, builder: 'BuilderInterface') -> List[str]:
+        extra_compiler_flags = []
+        if (builder.compiler_choice.is_clang() and
+                builder.compiler_choice.is_llvm_major_version_at_least(23)):
+            extra_compiler_flags.append('-Wno-error=unused-but-set-global')
+        return extra_compiler_flags
+
     def get_additional_ld_flags(self, builder: 'BuilderInterface') -> List[str]:
         flags = []
         if (builder.compiler_choice.is_linux_clang() and
