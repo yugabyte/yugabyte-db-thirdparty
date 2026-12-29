@@ -19,7 +19,7 @@ export YB_THIRDPARTY_DIR=~/code/yugabyte-db-thirdparty
 ./yb_build.sh --clang16
 ```
 
-The [ci.yml](https://github.com/yugabyte/yugabyte-db-thirdparty/blob/master/.github/workflows/ci.yml) GitHub Actions workflow file contains multiple operating system and compiler configurations that we build and test regularly. Take a look at the command lines used in that file to get an idea of various usable combinations of parameters to the `build_thirdparty.sh` script.
+The [ci.yml](https://github.com/yugabyte/yugabyte-db-thirdparty/blob/master/.github/workflows/ci.yml) GitHub Actions workflow file contains multiple operating system and compiler configurations that we build and test regularly. Take a look at the command lines used in [build.yml](https://github.com/yugabyte/yugabyte-db-thirdpary/blob/master/.github/workflows/build.yml) to get an idea of various usable combinations of parameters to the `build_thirdparty.sh` script.
 
 The third-party dependencies themselves are described, each in its own Python file, in the [build_definitions](https://github.com/yugabyte/yugabyte-db-thirdparty/tree/master/python/build_definitions) directory.
 

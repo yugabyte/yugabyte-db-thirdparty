@@ -4,7 +4,11 @@ name: build
 # GITHUB_TOKEN permissions appropriate for the triggering event.
 on:
   workflow_call:
-
+    inputs:
+      skip_upload:
+        description: 'Skip Upload to Repo? (true or false)'
+        required: false
+        default: 'true'
 jobs:
   build:
     name: ${{ matrix.name }}
@@ -226,6 +230,7 @@ jobs:
           YB_BUILD_THIRDPARTY_ARGS: ${{ matrix.build_thirdparty_args }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SNYK_TOKEN: ${{ secrets.SNYK_AUTH_TOKEN }}
+          YB_SKIP_UPLOAD: ${{ inputs.skip_upload }}
 
       - uses: actions/upload-artifact@v4
         with:

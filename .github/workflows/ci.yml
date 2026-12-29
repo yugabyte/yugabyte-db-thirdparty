@@ -31,6 +31,8 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/build.yml
+    with:
+      skip_upload: 'true'
     secrets: inherit
 
   # Pushes to master/release branches: write access to repository contents.
@@ -43,4 +45,6 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/build.yml
+    with:
+      skip_upload: 'false'
     secrets: inherit
