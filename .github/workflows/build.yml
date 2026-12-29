@@ -7,8 +7,10 @@ on:
     inputs:
       skip_upload:
         description: 'Skip Upload to Repo? (true or false)'
+        type: 'string'
         required: false
         default: 'true'
+
 jobs:
   build:
     name: ${{ matrix.name }}
