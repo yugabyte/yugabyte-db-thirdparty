@@ -1,0 +1,245 @@
+name: build
+
+# Reusable workflow containing the thirdparty build matrix. Called from ci.yml, which sets the
+# GITHUB_TOKEN permissions appropriate for the triggering event.
+on:
+  workflow_call:
+    inputs:
+      skip_upload:
+        description: 'Skip Upload to Repo? (true or false)'
+        type: 'string'
+        required: false
+        default: 'true'
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runs_on }}
+    strategy:
+      # To avoid terminating all jobs when one job fails.
+      fail-fast: false
+      matrix:
+        include:
+          # ---------------------------------------------------------------------------------------
+          # Ubuntu 22.04
+          # ---------------------------------------------------------------------------------------
+
+          - name: ubuntu2204-x86_64-gcc15
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_ubuntu2204_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=gcc15
+            architecture: x86_64
+
+          - name: ubuntu2204-x86_64-clang19
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_ubuntu2204_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm19
+            architecture: x86_64
+
+          - name: ubuntu2204-x86_64-clang21
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_ubuntu2204_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+            architecture: x86_64
+
+
+          # ---------------------------------------------------------------------------------------
+          # Ubuntu 24.04
+          # ---------------------------------------------------------------------------------------
+
+          # GCC 11 and GCC 12 have DiskANN compilation issues on Ubuntu 24.04.
+
+          - name: ubuntu2404-x86_64-gcc15
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_ubuntu2404_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=gcc15
+            architecture: x86_64
+
+          - name: ubuntu2404-x86_64-clang19
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_ubuntu2404_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm19
+            architecture: x86_64
+
+          - name: ubuntu2404-x86_64-clang21
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_ubuntu2404_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+            architecture: x86_64
+
+
+          # ---------------------------------------------------------------------------------------
+          # AlmaLinux 8
+          # ---------------------------------------------------------------------------------------
+
+          - name: almalinux8-x86_64-gcc15
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux8_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=gcc15
+            architecture: x86_64
+
+          # Clang/LLVM 19
+          - name: almalinux8-x86_64-clang19
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux8_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm19
+            architecture: x86_64
+
+          - name: almalinux8-x86_64-clang19-full-lto
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux8_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm19
+              --lto=full
+            architecture: x86_64
+
+          # Clang/LLVM 21
+          - name: almalinux8-x86_64-clang21
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux8_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+            architecture: x86_64
+
+          - name: almalinux8-x86_64-clang21-full-lto
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux8_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+              --lto=full
+            architecture: x86_64
+
+          # ---------------------------------------------------------------------------------------
+          # AlmaLinux 9
+          # ---------------------------------------------------------------------------------------
+
+          - name: almalinux9-x86_64-gcc15
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux9_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=gcc15
+            architecture: x86_64
+
+          - name: almalinux9-x86_64-clang19
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux9_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm19
+            architecture: x86_64
+
+          - name: almalinux9-x86_64-clang21
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux9_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+            architecture: x86_64
+
+          - name: almalinux9-x86_64-clang21-full-lto
+            runs_on: ubuntu-24.04
+            docker_image: yugabyteci/yb_build_infra_almalinux9_x86_64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+              --lto=full
+            architecture: x86_64
+
+          # ---------------------------------------------------------------------------------------
+          # macOS
+          # ---------------------------------------------------------------------------------------
+
+          - name: macos-arm64-clang21
+            # According to https://github.com/orgs/community/discussions/69211, this is the runner
+            # type that corresponds to Apple Silicon.
+            runs_on: macos-15-xlarge
+            docker_image:
+            build_thirdparty_args: >-
+              --enforce_arch=arm64
+              --toolchain=llvm21
+            architecture: arm64
+
+          # ---------------------------------------------------------------------------------------
+          # aarch64 - almalinux8 builds
+          # ---------------------------------------------------------------------------------------
+
+          - name: almalinux8-aarch64-clang19
+            runs_on: ubuntu-24.04-aarch64-4core-16gb
+            docker_image: yugabyteci/yb_build_infra_almalinux8_aarch64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm19
+              --skip-sanitizers
+
+          - name: almalinux8-aarch64-clang19-full-lto
+            runs_on: ubuntu-24.04-aarch64-4core-16gb
+            docker_image: yugabyteci/yb_build_infra_almalinux8_aarch64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm19
+              --skip-sanitizers
+              --lto=full
+
+          - name: almalinux8-aarch64-clang21
+            runs_on: ubuntu-24.04-aarch64-4core-16gb
+            docker_image: yugabyteci/yb_build_infra_almalinux8_aarch64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+              --skip-sanitizers
+
+          - name: almalinux8-aarch64-clang21-full-lto
+            runs_on: ubuntu-24.04-aarch64-4core-16gb
+            docker_image: yugabyteci/yb_build_infra_almalinux8_aarch64:v2026-04-08T19_15_27
+            build_thirdparty_args: >-
+              --toolchain=llvm21
+              --skip-sanitizers
+              --lto=full
+
+    steps:
+      - name: Increase disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf "/usr/local/share/boost"
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+
+      - name: Clone repository
+        uses: actions/checkout@v2
+        with:
+          # We need to fetch all history because we are cloning the checkout directory further
+          # in test code.
+          fetch-depth: 0
+
+      # Python version really only matters in the non-docker cases (macos), but it should match
+      # the version used in the docker images, for a common requirements_frozen.txt.
+      # The linux images (from build-infra repo) should be updated to newer python and this version
+      # updated to match.
+      # This action puts python and python3.9 in path, but python3 is still latest version.
+      # See setting in .github/workflows/macos_build.sh
+      - name: PythonVer
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+
+      - name: Build
+        run: .github/workflows/github_actions_build.sh
+        env:
+          YB_DOCKER_IMAGE: ${{ matrix.docker_image }}
+          YB_THIRDPARTY_ARCHIVE_NAME_SUFFIX: ${{ matrix.name }}
+          YB_BUILD_THIRDPARTY_ARGS: ${{ matrix.build_thirdparty_args }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SNYK_TOKEN: ${{ secrets.SNYK_AUTH_TOKEN }}
+          YB_SKIP_UPLOAD: ${{ inputs.skip_upload }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yugabyte-db-thirdparty-${{ matrix.name }}.tar.gz
+          path: archive.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yugabyte-db-thirdparty-${{ matrix.name }}.tar.gz.sha256
+          path: archive.tar.gz.sha256

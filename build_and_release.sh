@@ -192,7 +192,7 @@ fi
 
 # -------------------------------------------------------------------------------------------------
 
-if [[ -z ${GITHUB_TOKEN:-} || $GITHUB_TOKEN == *githubToken* ]]; then
+if [[ ${YB_SKIP_UPLOAD:-} == 'true' ]]; then
   echo "This must be a pull request build. Will not upload artifacts."
   GITHUB_TOKEN=""
 else
@@ -295,7 +295,7 @@ fi
 # shellcheck disable=SC2206
 build_thirdparty_cmd_args=( $build_thirdparty_cmd_str )
 
-if [[ -z ${YB_SKIP_UPLOAD:-} ]]; then
+if [[ -z ${YB_SKIP_UPLOAD:-} || ${YB_SKIP_UPLOAD:-} == 'false' ]]; then
   build_thirdparty_cmd_args+=( --upload-as-tag "$tag" )
 fi
 

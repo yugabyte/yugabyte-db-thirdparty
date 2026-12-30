@@ -4,7 +4,7 @@ set -euo pipefail
 
 df -H .
 checkout_dir=$PWD
-export YB_SKIP_UPLOAD=${SKIP_UPLOAD:-}
+export YB_SKIP_UPLOAD=${YB_SKIP_UPLOAD:-}
 echo "Building in directory: $checkout_dir"
 docker run -t \
   --cap-add=SYS_PTRACE \
