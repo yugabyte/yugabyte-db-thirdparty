@@ -230,6 +230,7 @@ jobs:
           YB_DOCKER_IMAGE: ${{ matrix.docker_image }}
           YB_THIRDPARTY_ARCHIVE_NAME_SUFFIX: ${{ matrix.name }}
           YB_BUILD_THIRDPARTY_ARGS: ${{ matrix.build_thirdparty_args }}
+          GITHUB_USER: 'github-actions[bot]'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SNYK_TOKEN: ${{ secrets.SNYK_AUTH_TOKEN }}
           YB_SKIP_UPLOAD: ${{ inputs.skip_upload }}
